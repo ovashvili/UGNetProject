@@ -1,0 +1,47 @@
+@page
+@model OrdersApi.Pages.Orders.CreateModel
+@{
+    ViewData["Title"] = "Create Order";
+}
+
+<h2>Create Order</h2>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">
+        @Model.ErrorMessage
+    </div>
+}
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Order.CustomerId" class="form-label">Customer ID</label>
+        <input asp-for="Order.CustomerId" class="form-control" type="number" />
+        <span asp-validation-for="Order.CustomerId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Order.Product" class="form-label">Product</label>
+        <input asp-for="Order.Product" class="form-control" type="text" />
+        <span asp-validation-for="Order.Product" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Order.Quantity" class="form-label">Quantity</label>
+        <input asp-for="Order.Quantity" class="form-control" type="number" />
+        <span asp-validation-for="Order.Quantity" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Order.Price" class="form-label">Price</label>
+        <input asp-for="Order.Price" class="form-control" type="number" step="0.01" />
+        <span asp-validation-for="Order.Price" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-page="./Index" class="btn btn-secondary ms-2">Back to List</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

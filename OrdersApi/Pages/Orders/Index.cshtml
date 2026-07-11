@@ -1,0 +1,55 @@
+@page
+@model OrdersApi.Pages.Orders.IndexModel
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<h1>Orders</h1>
+
+<p>
+    <a asp-page="/Orders/Create" class="btn btn-primary">Create New Order</a>
+</p>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger" role="alert">
+        @Model.ErrorMessage
+    </div>
+}
+else if (!Model.Orders.Any())
+{
+    <p>No orders available.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>CustomerId</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>CreatedAt</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.Orders)
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@order.CustomerId</td>
+                    <td>@order.Product</td>
+                    <td>@order.Quantity</td>
+                    <td>@order.Price</td>
+                    <td>@order.CreatedAt.ToString("g")</td>
+                    <td>
+                        <a asp-page="/Orders/Edit" asp-route-id="@order.Id">Edit</a> |
+                        <a asp-page="/Orders/Delete" asp-route-id="@order.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
